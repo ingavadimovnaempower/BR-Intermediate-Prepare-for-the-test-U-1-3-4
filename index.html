@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Result Intermediate (2nd Ed.) — Units 1, 3 & 4 Assessment (v3)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  input[type="text"], input[type="password"] {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: filter 0.1s ease;
+  }
+
+  body.blurred #app-container {
+    filter: blur(22px);
+    pointer-events: none;
+  }
+
+  #privacy-shield {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  body.blurred #privacy-shield {
+    display: flex;
+  }
+
+  /* Dynamic Repeating Watermark Overlay */
+  #watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4500;
+    opacity: 0.085;
+    background-repeat: repeat;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.16);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .btn-pin-header {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .btn-pin-header:hover {
+    background: rgba(255,255,255,0.24);
+  }
+
+  #timer-box {
+    background: #0f172a;
+    color: #38bdf8;
+    font-variant-numeric: tabular-nums;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  #timer-box.urgent {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  main {
+    max-width: 920px;
+    margin: 2rem auto;
+    padding: 0 1rem 4rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn:hover { background: #1e40af; }
+  .btn:disabled { background: var(--muted); cursor: not-allowed; }
+  .btn-success { background: var(--success); }
+  .btn-success:hover { background: #15803d; }
+
+  .section-banner {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 0.9rem 1.2rem;
+    margin: 2rem 0 1.25rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .section-banner h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+
+  .section-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .q-tag {
+    font-size: 0.78rem;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .q-prompt {
+    font-size: 1.02rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  /* MCQ */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .option-item:hover {
+    background: #f8fafc;
+    border-color: var(--primary-light);
+  }
+
+  .option-item input {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  /* Fill in the blank */
+  .fib-input {
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    font-size: 1rem;
+    width: 220px;
+    max-width: 100%;
+    outline: none;
+  }
+
+  .fib-input:focus {
+    border-color: var(--primary-light);
+  }
+
+  /* Drag and Drop */
+  .dnd-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: #f1f5f9;
+    border-radius: 8px;
+    min-height: 48px;
+    margin-bottom: 1rem;
+  }
+
+  .dnd-chip {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: grab;
+    display: inline-block;
+    border: 2px solid transparent;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+
+  .dnd-chip:active { cursor: grabbing; }
+  .dnd-chip.chip-selected {
+    background: var(--warning);
+    border-color: #92400e;
+    transform: scale(1.04);
+  }
+
+  .dnd-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .dnd-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .drop-zone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    min-height: 36px;
+    padding: 0.2rem 0.75rem;
+    border: 2px dashed #94a3b8;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.9rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .drop-zone.drag-over, .drop-zone:hover {
+    border-color: var(--primary-light);
+    background: #eff6ff;
+  }
+
+  .drop-zone.filled {
+    border-style: solid;
+    border-color: var(--primary);
+    background: #eff6ff;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Sentence Matching */
+  .match-instructions {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 680px) {
+    .match-grid { grid-template-columns: 1fr; }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .match-card {
+    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.94rem;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .match-card:hover { border-color: var(--primary-light); background: #f8fafc; }
+  .match-card.selected { border-color: var(--warning); background: #fef3c7; }
+  .match-card.paired-0 { border-color: #2563eb; background: #eff6ff; }
+  .match-card.paired-1 { border-color: #7c3aed; background: #f5f3ff; }
+  .match-card.paired-2 { border-color: #0d9488; background: #f0fdfa; }
+
+  .pair-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pair-badge.unpaired { background: #e2e8f0; color: #475569; }
+  .pair-badge.selected { background: var(--warning); color: #fff; }
+  .pair-badge.color-0 { background: #2563eb; color: #fff; }
+  .pair-badge.color-1 { background: #7c3aed; color: #fff; }
+  .pair-badge.color-2 { background: #0d9488; color: #fff; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    z-index: 5000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-backdrop.active { display: flex; }
+
+  .modal-box {
+    background: #fff;
+    max-width: 480px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 1.75rem;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+  }
+
+  .modal-box h3 { margin-top: 0; font-size: 1.3rem; }
+  .modal-box.danger h3 { color: var(--danger); }
+  .modal-box.warning h3 { color: var(--warning); }
+
+  /* Results */
+  .score-summary {
+    text-align: center;
+    padding: 1.5rem;
+    background: #eff6ff;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .review-item {
+    border-left: 4px solid var(--border);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.85rem;
+    background: #f8fafc;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .review-item.correct { border-left-color: var(--success); background: #f0fdf4; }
+  .review-item.incorrect { border-left-color: var(--danger); background: #fef2f2; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="watermark-layer"></div>
+
+<div id="privacy-shield">
+  <h2>Screen Protected</h2>
+  <p>Cursor left the assessment window, window lost focus, or screenshot shortcut detected.</p>
+  <p style="font-size:0.9rem; color:#94a3b8;">Move your cursor back onto the exam page and click inside to resume.</p>
+</div>
+
+<div id="warning-modal" class="modal-backdrop">
+  <div class="modal-box warning">
+    <h3>Security Warning (1 of 2)</h3>
+    <p>You left the exam tab or window. Leaving the exam environment is prohibited.</p>
+    <p><strong>Next violation will automatically terminate and lock your test with a failing score.</strong></p>
+    <button type="button" class="btn" onclick="dismissWarning()">I Understand, Resume Test</button>
+  </div>
+</div>
+
+<div id="pin-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>Teacher Override — Reset Attempt Lock</h3>
+    <p style="font-size:0.92rem; color:var(--muted);">Enter the teacher PIN to clear the attempt limit on this device .</p>
+    <input type="password" id="teacher-pin-input" class="fib-input" style="text-align:center; margin-bottom:1rem;" placeholder="Enter PIN">
+    <div id="pin-error" style="color:var(--danger); font-size:0.85rem; margin-bottom:0.75rem;" class="hidden">Incorrect PIN.</div>
+    <div style="display:flex; gap:0.75rem; justify-content:center;">
+      <button type="button" class="btn" onclick="verifyTeacherPin()">Unlock Attempt</button>
+      <button type="button" class="btn" style="background:var(--muted);" onclick="closePinModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="app-container">
+  <header>
+    <h1>Business Result Intermediate (2nd Ed.) — Units 1, 3 &amp; 4</h1>
+    <div class="header-meta">
+      <span class="badge" id="attempt-display">Attempts: 0 / 1</span>
+      <span class="badge" id="progress-display">0 / 50 Answered</span>
+      <div id="timer-box">45:00</div>
+      <button type="button" class="btn-pin-header" onclick="openPinModal()">Teacher PIN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Start Screen -->
+    <div id="start-screen" class="card">
+      <h2>Assessment Instructions &amp; Rules</h2>
+      <p>This assessment evaluates grammar, vocabulary, and business communication from <strong>Business Result Intermediate (Second Edition)</strong>:</p>
+      <ul>
+        <li><strong>Unit 1 (Working life):</strong> Describing work &amp; responsibilities, Present Simple vs. Present Continuous, Showing interest &amp; Networking.</li>
+        <li><strong>Unit 3 (Projects):</strong> Project management vocabulary, Present Perfect vs. Past Simple, Short answers, Updating &amp; delegating tasks.</li>
+        <li><strong>Unit 4 (Services &amp; systems):</strong> Services &amp; systems vocabulary, Comparatives &amp; modifiers, Approximating numbers, Features &amp; benefits.</li>
+      </ul>
+      <div style="background:#fef2f2; border:1px solid #fecaca; padding:1rem; border-radius:8px; margin:1.25rem 0;">
+        <strong style="color:#991b1b;">Strict Exam Integrity Policy:</strong>
+        <ul style="margin:0.5rem 0 0; color:#7f1d1d; font-size:0.93rem;">
+          <li><strong>Time Limit:</strong> 45 minutes. Auto-submits upon expiration.</li>
+          <li><strong>Maximum Attempts:</strong> Strictly <strong>1 attempt</strong> per student/browser (requires Teacher PIN to reset).</li>
+          <li><strong>Tab Switching:</strong> 1st tab/window switch triggers a warning; 2nd switch immediately locks and fails the attempt.</li>
+          <li><strong>Enhanced Screenshot &amp; Copy Deterrence:</strong> Dynamic session watermark overlay, instant blur when the cursor leaves the page or window loses focus, and blocked right-click, copy/paste, and DevTools shortcuts.</li>
+        </ul>
+      </div>
+      <p id="start-status-msg" style="font-weight:600;"></p>
+      <button type="button" id="start-btn" class="btn" onclick="startTest()">Start Assessment (1 Attempt Only)</button>
+    </div>
+
+    <!-- Exam Container -->
+    <form id="exam-form" class="hidden" onsubmit="return false;">
+      <div id="questions-container"></div>
+      <div class="card" style="text-align:center;">
+        <p style="margin-top:0; color:var(--muted);">Please review all 50 questions before submitting. Once submitted, this attempt cannot be changed.</p>
+        <button type="button" class="btn btn-success" onclick="confirmSubmit()">Submit Final Answers</button>
+      </div>
+    </form>
+
+    <!-- Results Container -->
+    <div id="results-screen" class="hidden">
+      <div class="card">
+        <div class="score-summary">
+          <div id="violation-banner" class="hidden" style="background:#dc2626; color:#fff; padding:0.6rem; border-radius:6px; margin-bottom:1rem; font-weight:700;">
+            TEST LOCKED DUE TO SECURITY VIOLATION (TAB/WINDOW SWITCH)
+          </div>
+          <div style="font-size:1rem; color:var(--muted); font-weight:600;">FINAL SCORE</div>
+          <div class="score-big" id="final-score">0 / 50 (0%)</div>
+          <div id="final-grade" style="font-weight:700; margin-top:0.35rem;"></div>
+          <div id="time-taken" style="font-size:0.9rem; color:var(--muted); margin-top:0.25rem;"></div>
+        </div>
+        <div style="text-align:center; margin-bottom:1.5rem;">
+          <button type="button" class="btn" onclick="location.reload()">Return to Start Screen</button>
+        </div>
+        <h3>Detailed Answer Review</h3>
+        <div id="review-container"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = "br_inter_u134_attempts_v3_single";
+const MAX_ATTEMPTS = 1;
+const TEACHER_PIN = "2026";
+const EXAM_DURATION_SEC = 45 * 60;
+
+let attemptsUsed = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+let testActive = false;
+let timeRemaining = EXAM_DURATION_SEC;
+let timerInterval = null;
+let tabViolations = 0;
+let lockedOut = false;
+const sessionId = "SID-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+// ==========================================
+// 50 VERIFIED QUESTIONS (UNITS 1, 3, AND 4)
+// ==========================================
+
+const mcqQuestions = [
+  { id: 1, unit: "Unit 1 • Vocabulary", prompt: "As a Regional Sales Manager, I am ______ for managing a team of twelve account executives across Northern Europe.", options: ["responsible", "involved", "working", "dealing"], answer: 0 },
+  { id: 2, unit: "Unit 1 • Vocabulary", prompt: "In my current role, I ______ closely with the logistics department to ensure on-time deliveries.", options: ["report", "work", "attend", "run"], answer: 1 },
+  { id: 3, unit: "Unit 1 • Vocabulary", prompt: "She ______ the entire customer support division and reports directly to the Chief Operating Officer.", options: ["deals", "runs", "involves", "works"], answer: 1 },
+  { id: 4, unit: "Unit 1 • Vocabulary", prompt: "My job ______ a lot of international travel and negotiating contracts with overseas suppliers.", options: ["consists", "involves", "manages", "deals"], answer: 1 },
+  { id: 5, unit: "Unit 1 • Grammar", prompt: "Normally, I ______ in the Munich office, but this week I ______ at our subsidiary in Vienna.", options: ["work / am working", "am working / work", "work / work", "am working / am working"], answer: 0 },
+  { id: 6, unit: "Unit 1 • Grammar", prompt: "We ______ to expand our operations into Southeast Asia later this year.", options: ["are wanting", "want", "wants", "are being wanted"], answer: 1 },
+  { id: 7, unit: "Unit 1 • Grammar", prompt: "Right now, our R&D engineers ______ a new prototype for the upcoming trade fair.", options: ["test", "tests", "are testing", "tested"], answer: 2 },
+  { id: 8, unit: "Unit 1 • Communication", prompt: "A: 'We just signed a three-year distribution deal in Brazil.' — B: '______! How did you manage that?'", options: ["Really? That's fantastic", "I'm afraid so", "Never mind", "Excuse me for interrupting"], answer: 0 },
+  { id: 9, unit: "Unit 1 • Communication", prompt: "Which phrase is best for politely ending a networking conversation at a conference?", options: ["I have to stop talking to you now.", "It was great talking to you, but I really must go and catch someone before the next session.", "You are talking too much, let's finish.", "I don't want to continue this discussion."], answer: 1 },
+
+  { id: 10, unit: "Unit 3 • Vocabulary", prompt: "Because of severe weather delays, the construction project is currently three weeks behind ______.", options: ["budget", "schedule", "specification", "target"], answer: 1 },
+  { id: 11, unit: "Unit 3 • Vocabulary", prompt: "Before launching the software, we need to set clear ______ so we can track progress each month.", options: ["milestones", "shortages", "delays", "failures"], answer: 0 },
+  { id: 12, unit: "Unit 3 • Vocabulary", prompt: "Unexpected raw material costs pushed the project $15,000 over ______.", options: ["deadline", "schedule", "budget", "resources"], answer: 2 },
+  { id: 13, unit: "Unit 3 • Vocabulary", prompt: "We had to ______ extra IT contractors to meet the strict year-end deadline.", options: ["bring in", "fall behind", "run out", "cut off"], answer: 0 },
+  { id: 14, unit: "Unit 3 • Grammar", prompt: "We ______ the initial feasibility study last month, and we ______ the design phase yet.", options: ["completed / haven't started", "have completed / didn't start", "completed / didn't start", "have completed / haven't started"], answer: 0 },
+  { id: 15, unit: "Unit 3 • Grammar", prompt: "How long ______ on the ERP migration project?", options: ["did you worked", "have you worked", "do you working", "are you work"], answer: 1 },
+  { id: 16, unit: "Unit 3 • Grammar", prompt: "A: 'Have they finalized the supplier list yet?' — B: 'Yes, they ______.'", options: ["did", "have", "are", "finalized"], answer: 1 },
+  { id: 17, unit: "Unit 3 • Communication", prompt: "Which expression is used to delegate a task during a project update meeting?", options: ["Could you take care of the risk assessment by Friday?", "I've already finished the risk assessment.", "How are things going with the budget?", "We're making good progress on the timeline."], answer: 0 },
+  { id: 18, unit: "Unit 3 • Communication", prompt: "A: 'How are things progressing with the website redesign?' — B: '______ We're right on track for launch.'", options: ["Pretty well, actually.", "I haven't got a clue.", "That's not my problem.", "You should do it instead."], answer: 0 },
+
+  { id: 19, unit: "Unit 4 • Vocabulary", prompt: "Our new cloud platform is extremely ______; it has had 99.99% uptime over the past two years.", options: ["reliable", "clumsy", "outdated", "fragile"], answer: 0 },
+  { id: 20, unit: "Unit 4 • Vocabulary", prompt: "Even non-technical staff find the dashboard intuitive and ______.", options: ["user-friendly", "time-consuming", "complicated", "inflexible"], answer: 0 },
+  { id: 21, unit: "Unit 4 • Vocabulary", prompt: "Automated invoicing is much more ______ than processing paper forms manually.", options: ["cost-effective", "wasteful", "tedious", "risky"], answer: 0 },
+  { id: 22, unit: "Unit 4 • Grammar", prompt: "The new enterprise server is ______ faster than the legacy system we replaced.", options: ["considerably", "very", "more", "so"], answer: 0 },
+  { id: 23, unit: "Unit 4 • Grammar", prompt: "Plan B is only ______ more expensive than Plan A, but it includes 24/7 priority support.", options: ["slightly", "much", "far", "a lot"], answer: 0 },
+  { id: 24, unit: "Unit 4 • Grammar", prompt: "Our updated mobile app isn't ______ complicated ______ the previous version.", options: ["as / as", "more / as", "so / than", "as / than"], answer: 0 },
+  { id: 25, unit: "Unit 4 • Communication", prompt: "Which phrase is best for giving an approximate figure in a presentation?", options: ["We currently serve roughly 4,500 corporate clients.", "We currently serve precisely 4,501.00 clients.", "The exact number is strictly confidential.", "I refuse to estimate our client base."], answer: 0 },
+  { id: 26, unit: "Unit 4 • Communication", prompt: "When presenting a product feature, how do you highlight its customer benefit?", options: ["It comes with real-time encryption, which means your financial data stays completely secure.", "It has real-time encryption and costs $500 per license.", "Real-time encryption was invented ten years ago.", "Nobody really understands how real-time encryption works."], answer: 0 }
+];
+
+const fibQuestions = [
+  { id: 27, unit: "Unit 1 • Vocabulary", promptBefore: "I deal ", promptAfter: " customer complaints and technical inquiries on a daily basis. (preposition)", answers: ["with"] },
+  { id: 28, unit: "Unit 1 • Vocabulary", promptBefore: "In our matrix organization, I report ", promptAfter: " the Marketing Director in London. (preposition)", answers: ["to"] },
+  { id: 29, unit: "Unit 1 • Grammar", promptBefore: "At the moment, our HR team ", promptAfter: " (recruit) three new software developers. (Present Continuous)", answers: ["is recruiting", "'s recruiting"] },
+  { id: 30, unit: "Unit 1 • Communication", promptBefore: "So, what ", promptAfter: " of business are you in? (networking phrase: what ____ of business)", answers: ["line"] },
+  { id: 31, unit: "Unit 3 • Vocabulary", promptBefore: "If we don't receive the components today, we will fall ", promptAfter: " schedule. (preposition)", answers: ["behind"] },
+  { id: 32, unit: "Unit 3 • Vocabulary", promptBefore: "We managed to complete the office relocation on time and ", promptAfter: " budget. (within / on / under)", answers: ["within", "on", "under"] },
+  { id: 33, unit: "Unit 3 • Grammar", promptBefore: "Our team ", promptAfter: " (launch) the pilot program two weeks ago. (Past Simple)", answers: ["launched"] },
+  { id: 34, unit: "Unit 3 • Grammar", promptBefore: "We have worked with this logistics partner ", promptAfter: " 2019. (since / for)", answers: ["since"] },
+  { id: 35, unit: "Unit 4 • Vocabulary", promptBefore: "Cloud storage allows remote employees to ", promptAfter: " files from anywhere in the world. (verb: retrieve / open files)", answers: ["access", "share", "download", "retrieve", "open", "view"] },
+  { id: 36, unit: "Unit 4 • Grammar", promptBefore: "Automated testing is far ", promptAfter: " (efficient) than checking every record by hand. (comparative form)", answers: ["more efficient"] },
+  { id: 37, unit: "Unit 4 • Communication", promptBefore: "The system migration will take about two hours, ", promptAfter: " or take fifteen minutes. (idiom for approximation: ____ or take)", answers: ["give"] },
+  { id: 38, unit: "Unit 4 • Communication", promptBefore: "The main advantage of this automated tool is that it ", promptAfter: " you hours of manual admin work every week. (verb: ____ you time/money)", answers: ["saves"] }
+];
+
+const dndBlocks = [
+  {
+    blockTitle: "Questions 39–41: Place the correct project management terms (Unit 3) into each sentence.",
+    unit: "Unit 3 • Vocabulary & Communication",
+    items: [
+      { id: 39, before: "39. We need to allocate more financial ", after: " to the quality assurance phase.", answer: "resources" },
+      { id: 40, before: "40. Every project member must meet the Friday ", after: " for submitting their reports.", answer: "deadline" },
+      { id: 41, before: "41. Let's schedule a quick meeting to ", after: " the client on our progress.", answer: "update" }
+    ],
+    distractors: ["turnover", "headquarters"]
+  },
+  {
+    blockTitle: "Questions 42–44: Place the correct comparative modifiers & approximation words (Unit 4) into each sentence.",
+    unit: "Unit 4 • Grammar & Communication",
+    items: [
+      { id: 42, before: "42. The new fiber connection is ", after: " faster—download speeds tripled overnight.", answer: "dramatically" },
+      { id: 43, before: "43. There were ", after: " 200 attendees at the product webinar, maybe 195 or 205.", answer: "approximately" },
+      { id: 44, before: "44. Version 2.0 is ", after: " better than Version 1.0, though most features look similar.", answer: "slightly" }
+    ],
+    distractors: ["precisely", "seldom"]
+  }
+];
+
+const matchBlocks = [
+  {
+    blockTitle: "Questions 45–47: Match the conversation openers (left) with the appropriate responses (right) from Units 1 & 3.",
+    unit: "Units 1 & 3 • Business Communication",
+    pairs: [
+      { id: 45, left: "45. So, what do you do for a living?", right: "I'm a supply chain analyst for a pharmaceutical firm." },
+      { id: 46, left: "46. How are you getting on with the audit?", right: "We've finished the interviews, so we're nearly done." },
+      { id: 47, left: "47. Would you mind taking charge of the catering?", right: "Not at all. I'll call the vendor this afternoon." }
+    ]
+  },
+  {
+    blockTitle: "Questions 48–50: Match each product feature (left) with its corresponding business benefit (right) from Unit 4.",
+    unit: "Unit 4 • Features & Benefits",
+    pairs: [
+      { id: 48, left: "48. It features one-click payroll integration,", right: "which eliminates manual data entry errors." },
+      { id: 49, left: "49. The device weighs under 900 grams,", right: "making it ideal for consultants who travel constantly." },
+      { id: 50, left: "50. It includes automatic daily cloud backups,", right: "so you never risk losing critical client records." }
+    ]
+  }
+];
+
+let renderedMcqOrder = [];
+const dndUserAnswers = {};
+let selectedChipId = null;
+const matchUserPairIdx = {};
+const selectedLeftMatch = {};
+const blockRightOrders = {};
+
+// ==========================================
+// WATERMARK & TEACHER PIN
+// ==========================================
+function updateWatermark() {
+  const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const label = `PROTECTED EXAM • ${sessionId} • ${now}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="170">
+    <text x="20" y="95" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold" transform="rotate(-24 170 85)">${label}</text>
+  </svg>`;
+  document.getElementById("watermark-layer").style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+}
+
+function openPinModal() {
+  document.getElementById("teacher-pin-input").value = "";
+  document.getElementById("pin-error").classList.add("hidden");
+  document.getElementById("pin-modal").classList.add("active");
+}
+
+function closePinModal() {
+  document.getElementById("pin-modal").classList.remove("active");
+}
+
+function verifyTeacherPin() {
+  const entered = document.getElementById("teacher-pin-input").value.trim();
+  if (entered === TEACHER_PIN) {
+    localStorage.setItem(STORAGE_KEY, "0");
+    attemptsUsed = 0;
+    closePinModal();
+    location.reload();
+  } else {
+    document.getElementById("pin-error").classList.remove("hidden");
+  }
+}
+
+// ==========================================
+// INITIALIZATION & RENDERING
+// ==========================================
+function initPage() {
+  updateWatermark();
+  setInterval(updateWatermark, 5000);
+
+  document.getElementById("attempt-display").textContent = `Attempts: ${attemptsUsed} / ${MAX_ATTEMPTS}`;
+  const statusMsg = document.getElementById("start-status-msg");
+  const startBtn = document.getElementById("start-btn");
+
+  if (attemptsUsed >= MAX_ATTEMPTS) {
+    statusMsg.style.color = "var(--danger)";
+    statusMsg.textContent = "Attempt limit (1 of 1) reached. Assessment is locked. Use Teacher PIN to reset.";
+    startBtn.disabled = true;
+    startBtn.textContent = "Assessment Locked (1/1 Used)";
+  } else {
+    statusMsg.style.color = "var(--primary)";
+    statusMsg.textContent = "Status: Ready (1 attempt available).";
+  }
+}
+
+function startTest() {
+  if (attemptsUsed >= MAX_ATTEMPTS) return;
+  attemptsUsed += 1;
+  localStorage.setItem(STORAGE_KEY, String(attemptsUsed));
+  document.getElementById("attempt-display").textContent = `Attempts: ${attemptsUsed} / ${MAX_ATTEMPTS}`;
+
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("exam-form").classList.remove("hidden");
+
+  renderAllQuestions();
+  testActive = true;
+  startTimer();
+  updateProgress();
+}
+
+function renderAllQuestions() {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+
+  // Shuffle MCQ order per attempt while preserving sequential display numbers 1..26
+  renderedMcqOrder = [...mcqQuestions].sort(() => Math.random() - 0.5);
+
+  container.insertAdjacentHTML("beforeend", `
+    <div class="section-banner">
+      <h2>Part 1: Multiple Choice (Questions 1–26)</h2>
+      <p>Select the single best option to complete each sentence or dialogue. (Question order randomized)</p>
+    </div>
+  `);
+
+  renderedMcqOrder.forEach((q, displayIdx) => {
+    const displayNum = displayIdx + 1;
+    const optsHtml = q.options.map((opt, idx) => `
+      <label class="option-item">
+        <input type="radio" name="q_${q.id}" value="${idx}" onchange="updateProgress()">
+        <span>${opt}</span>
+      </label>
+    `).join("");
+
+    container.insertAdjacentHTML("beforeend", `
+      <div class="card" id="card_${q.id}">
+        <div class="q-header">
+          <span class="q-num">Question ${displayNum}</span>
+          <span class="q-tag">${q.unit}</span>
+        </div>
+        <div class="q-prompt">${q.prompt}</div>
+        <div class="options-list">${optsHtml}</div>
+      </div>
+    `);
+  });
+
+  // Part 2: Fill in the blank
+  container.insertAdjacentHTML("beforeend", `
+    <div class="section-banner">
+      <h2>Part 2: Fill in the Blank (Questions 27–38)</h2>
+      <p>Type the exact missing word or short phrase in each box. Spelling counts.</p>
+    </div>
+  `);
+
+  fibQuestions.forEach(q => {
+    container.insertAdjacentHTML("beforeend", `
+      <div class="card" id="card_${q.id}">
+        <div class="q-header">
+          <span class="q-num">Question ${q.id}</span>
+          <span class="q-tag">${q.unit}</span>
+        </div>
+        <div class="q-prompt">
+          ${q.promptBefore}
+          <input type="text" class="fib-input" id="fib_${q.id}" autocomplete="off" spellcheck="false" oninput="updateProgress()" placeholder="Type answer...">
+          ${q.promptAfter}
+        </div>
+      </div>
+    `);
+  });
+
+  // Part 3: Drag and Drop / Click to Place
+  container.insertAdjacentHTML("beforeend", `
+    <div class="section-banner">
+      <h2>Part 3: Drag and Drop / Click to Place (Questions 39–44)</h2>
+      <p>Drag a word into a blank OR click a word then click a blank. Click a filled blank to return the word.</p>
+    </div>
+  `);
+
+  dndBlocks.forEach((block, bIdx) => {
+    const allWords = [...block.items.map(i => i.answer), ...block.distractors]
+      .sort(() => Math.random() - 0.5);
+
+    const chipsHtml = allWords.map((w, wIdx) => `
+      <div class="dnd-chip" draggable="true" id="chip_${bIdx}_${wIdx}" data-word="${w}" data-block="${bIdx}"
+           ondragstart="handleDragStart(event)" onclick="handleChipClick(event)">${w}</div>
+    `).join("");
+
+    const rowsHtml = block.items.map(item => `
+      <div class="dnd-row">
+        <span>${item.before}</span>
+        <div class="drop-zone" id="drop_${item.id}" data-qid="${item.id}" data-block="${bIdx}"
+             ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)"
+             onclick="handleZoneClick(${item.id}, ${bIdx})">Drop or click here</div>
+        <span>${item.after}</span>
+      </div>
+    `).join("");
+
+    container.insertAdjacentHTML("beforeend", `
+      <div class="card">
+        <div class="q-header">
+          <span class="q-num">${block.blockTitle}</span>
+          <span class="q-tag">${block.unit}</span>
+        </div>
+        <div class="dnd-bank" id="bank_${bIdx}">${chipsHtml}</div>
+        <div class="dnd-rows">${rowsHtml}</div>
+      </div>
+    `);
+  });
+
+  // Part 4: Sentence Matching
+  container.insertAdjacentHTML("beforeend", `
+    <div class="section-banner">
+      <h2>Part 4: Sentence Matching (Questions 45–50)</h2>
+      <p>Step 1: Click a numbered sentence start on the left. Step 2: Click its matching ending on the right.</p>
+    </div>
+  `);
+
+  matchBlocks.forEach((block, bIdx) => {
+    const order = [0, 1, 2].sort(() => Math.random() - 0.5);
+    blockRightOrders[bIdx] = order;
+
+    const leftHtml = block.pairs.map((p, lIdx) => `
+      <div class="match-card" id="mleft_${bIdx}_${lIdx}" onclick="selectLeft(${bIdx}, ${lIdx})">
+        <span class="pair-badge unpaired" id="mlbadge_${bIdx}_${lIdx}">Q${p.id}</span>
+        <span>${p.left.replace(/^\d+\.\s*/, "")}</span>
+      </div>
+    `).join("");
+
+    const rightHtml = order.map(origPairIdx => {
+      const p = block.pairs[origPairIdx];
+      return `
+        <div class="match-card" id="mright_${bIdx}_${origPairIdx}" onclick="selectRight(${bIdx}, ${origPairIdx})">
+          <span class="pair-badge unpaired" id="mrbadge_${bIdx}_${origPairIdx}">Click to match</span>
+          <span>${p.right}</span>
+        </div>
+      `;
+    }).join("");
+
+    container.insertAdjacentHTML("beforeend", `
+      <div class="card">
+        <div class="q-header">
+          <span class="q-num">${block.blockTitle}</span>
+          <span class="q-tag">${block.unit}</span>
+        </div>
+        <div class="match-instructions">Click any paired item again if you want to reassign your match.</div>
+        <div class="match-grid">
+          <div class="match-col">${leftHtml}</div>
+          <div class="match-col">${rightHtml}</div>
+        </div>
+      </div>
+    `);
+  });
+}
+
+// ==========================================
+// DRAG & DROP + CLICK-TO-PLACE LOGIC
+// ==========================================
+let draggedChipId = null;
+
+function handleDragStart(e) {
+  draggedChipId = e.target.id;
+  e.dataTransfer.setData("text/plain", e.target.id);
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add("drag-over");
+}
+
+function handleDragLeave(e) {
+  e.currentTarget.classList.remove("drag-over");
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  const zone = e.currentTarget;
+  zone.classList.remove("drag-over");
+  const chipId = e.dataTransfer.getData("text/plain") || draggedChipId;
+  const chip = document.getElementById(chipId);
+  if (!chip || chip.dataset.block !== zone.dataset.block) return;
+
+  placeChipIntoZone(chip, zone);
+}
+
+function handleChipClick(e) {
+  const chip = e.currentTarget;
+  if (selectedChipId === chip.id) {
+    chip.classList.remove("chip-selected");
+    selectedChipId = null;
+    return;
+  }
+  document.querySelectorAll(".dnd-chip").forEach(c => c.classList.remove("chip-selected"));
+  chip.classList.add("chip-selected");
+  selectedChipId = chip.id;
+}
+
+function handleZoneClick(qId, blockIdx) {
+  const zone = document.getElementById(`drop_${qId}`);
+  if (selectedChipId) {
+    const chip = document.getElementById(selectedChipId);
+    if (chip && chip.dataset.block === String(blockIdx)) {
+      placeChipIntoZone(chip, zone);
+      return;
+    }
+  }
+  if (dndUserAnswers[qId]) {
+    restoreChip(String(blockIdx), dndUserAnswers[qId]);
+    delete dndUserAnswers[qId];
+    zone.textContent = "Drop or click here";
+    zone.classList.remove("filled");
+    updateProgress();
+  }
+}
+
+function placeChipIntoZone(chip, zone) {
+  const qId = parseInt(zone.dataset.qid, 10);
+  if (dndUserAnswers[qId]) {
+    restoreChip(zone.dataset.block, dndUserAnswers[qId]);
+  }
+  const word = chip.dataset.word;
+  dndUserAnswers[qId] = word;
+  zone.textContent = word;
+  zone.classList.add("filled");
+  chip.classList.remove("chip-selected");
+  chip.style.display = "none";
+  if (selectedChipId === chip.id) selectedChipId = null;
+  updateProgress();
+}
+
+function restoreChip(blockIdx, word) {
+  const bank = document.getElementById(`bank_${blockIdx}`);
+  const chips = bank.querySelectorAll(".dnd-chip");
+  for (const c of chips) {
+    if (c.dataset.word === word && c.style.display === "none") {
+      c.style.display = "inline-block";
+      break;
+    }
+  }
+}
+
+// ==========================================
+// SENTENCE MATCHING LOGIC
+// ==========================================
+function selectLeft(blockIdx, lIdx) {
+  if (selectedLeftMatch[blockIdx] === lIdx) {
+    delete selectedLeftMatch[blockIdx];
+    renderMatchBlockState(blockIdx);
+    return;
+  }
+  selectedLeftMatch[blockIdx] = lIdx;
+  renderMatchBlockState(blockIdx);
+}
+
+function selectRight(blockIdx, rOrigIdx) {
+  const block = matchBlocks[blockIdx];
+  let lIdx = selectedLeftMatch[blockIdx];
+
+  if (lIdx === undefined) {
+    for (let i = 0; i < block.pairs.length; i++) {
+      if (matchUserPairIdx[block.pairs[i].id] === undefined) {
+        lIdx = i;
+        break;
+      }
+    }
+  }
+  if (lIdx === undefined) return;
+
+  const targetQId = block.pairs[lIdx].id;
+
+  block.pairs.forEach(p => {
+    if (matchUserPairIdx[p.id] === rOrigIdx) {
+      delete matchUserPairIdx[p.id];
+    }
+  });
+
+  matchUserPairIdx[targetQId] = rOrigIdx;
+  delete selectedLeftMatch[blockIdx];
+
+  renderMatchBlockState(blockIdx);
+  updateProgress();
+}
+
+function renderMatchBlockState(blockIdx) {
+  const block = matchBlocks[blockIdx];
+  const activeLeftIdx = selectedLeftMatch[blockIdx];
+
+  block.pairs.forEach((p, idx) => {
+    const lCard = document.getElementById(`mleft_${blockIdx}_${idx}`);
+    const lBadge = document.getElementById(`mlbadge_${blockIdx}_${idx}`);
+    lCard.className = "match-card";
+    lBadge.className = "pair-badge unpaired";
+    lBadge.textContent = `Q${p.id}`;
+
+    const rCard = document.getElementById(`mright_${blockIdx}_${idx}`);
+    const rBadge = document.getElementById(`mrbadge_${blockIdx}_${idx}`);
+    rCard.className = "match-card";
+    rBadge.className = "pair-badge unpaired";
+    rBadge.textContent = "Click to match";
+  });
+
+  if (activeLeftIdx !== undefined) {
+    const lCard = document.getElementById(`mleft_${blockIdx}_${activeLeftIdx}`);
+    const lBadge = document.getElementById(`mlbadge_${blockIdx}_${activeLeftIdx}`);
+    lCard.classList.add("selected");
+    lBadge.className = "pair-badge selected";
+    lBadge.textContent = `Q${block.pairs[activeLeftIdx].id} (Selected)`;
+  }
+
+  block.pairs.forEach((p, lIdx) => {
+    const matchedRIdx = matchUserPairIdx[p.id];
+    if (matchedRIdx !== undefined) {
+      const lCard = document.getElementById(`mleft_${blockIdx}_${lIdx}`);
+      const lBadge = document.getElementById(`mlbadge_${blockIdx}_${lIdx}`);
+      const rCard = document.getElementById(`mright_${blockIdx}_${matchedRIdx}`);
+      const rBadge = document.getElementById(`mrbadge_${blockIdx}_${matchedRIdx}`);
+
+      lCard.classList.remove("selected");
+      lCard.classList.add(`paired-${lIdx}`);
+      lBadge.className = `pair-badge color-${lIdx}`;
+      lBadge.textContent = `Q${p.id} ✓`;
+
+      rCard.classList.add(`paired-${lIdx}`);
+      rBadge.className = `pair-badge color-${lIdx}`;
+      rBadge.textContent = `Matched to Q${p.id}`;
+    }
+  });
+}
+
+// ==========================================
+// PROGRESS, TIMER & GRADING
+// ==========================================
+function updateProgress() {
+  let answered = 0;
+  renderedMcqOrder.forEach(q => {
+    if (document.querySelector(`input[name="q_${q.id}"]:checked`)) answered++;
+  });
+  fibQuestions.forEach(q => {
+    const val = document.getElementById(`fib_${q.id}`).value.trim();
+    if (val.length > 0) answered++;
+  });
+  answered += Object.keys(dndUserAnswers).length;
+  answered += Object.keys(matchUserPairIdx).length;
+
+  document.getElementById("progress-display").textContent = `${answered} / 50 Answered`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (!testActive) return;
+    timeRemaining--;
+    const mins = Math.floor(timeRemaining / 60);
+    const secs = timeRemaining % 60;
+    const box = document.getElementById("timer-box");
+    box.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    if (timeRemaining <= 300) {
+      box.classList.add("urgent");
+    }
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      submitTest(false);
+    }
+  }, 1000);
+}
+
+function confirmSubmit() {
+  if (confirm("Are you sure you want to submit your test now?")) {
+    submitTest(false);
+  }
+}
+
+function submitTest(dueToViolation) {
+  if (!testActive) return;
+  testActive = false;
+  clearInterval(timerInterval);
+  document.body.classList.remove("blurred");
+  document.getElementById("warning-modal").classList.remove("active");
+
+  let score = 0;
+  const reviewRows = [];
+
+  renderedMcqOrder.forEach((q, idx) => {
+    const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    const userIdx = checked ? parseInt(checked.value, 10) : -1;
+    const isCorrect = !dueToViolation && (userIdx === q.answer);
+    if (isCorrect) score++;
+    reviewRows.push({
+      id: idx + 1,
+      prompt: q.prompt,
+      userAns: userIdx >= 0 ? q.options[userIdx] : "(No answer)",
+      correctAns: q.options[q.answer],
+      isCorrect
+    });
+  });
+
+  fibQuestions.forEach(q => {
+    const raw = document.getElementById(`fib_${q.id}`).value.trim();
+    const norm = raw.toLowerCase().replace(/\s+/g, " ");
+    const isCorrect = !dueToViolation && q.answers.some(a => a.toLowerCase() === norm);
+    if (isCorrect) score++;
+    reviewRows.push({
+      id: q.id,
+      prompt: `${q.promptBefore}_____${q.promptAfter}`,
+      userAns: raw || "(No answer)",
+      correctAns: q.answers.join(" / "),
+      isCorrect
+    });
+  });
+
+  dndBlocks.forEach(block => {
+    block.items.forEach(item => {
+      const userWord = dndUserAnswers[item.id] || "";
+      const isCorrect = !dueToViolation && (userWord === item.answer);
+      if (isCorrect) score++;
+      reviewRows.push({
+        id: item.id,
+        prompt: `${item.before} [ _____ ] ${item.after}`,
+        userAns: userWord || "(No answer)",
+        correctAns: item.answer,
+        isCorrect
+      });
+    });
+  });
+
+  matchBlocks.forEach(block => {
+    block.pairs.forEach((pair, pIdx) => {
+      const chosenRIdx = matchUserPairIdx[pair.id];
+      const userRight = chosenRIdx !== undefined ? block.pairs[chosenRIdx].right : "";
+      const isCorrect = !dueToViolation && (chosenRIdx === pIdx);
+      if (isCorrect) score++;
+      reviewRows.push({
+        id: pair.id,
+        prompt: pair.left,
+        userAns: userRight || "(No match)",
+        correctAns: pair.right,
+        isCorrect
+      });
+    });
+  });
+
+  if (dueToViolation) {
+    score = 0;
+    document.getElementById("violation-banner").classList.remove("hidden");
+  }
+
+  const pct = Math.round((score / 50) * 100);
+  const elapsed = EXAM_DURATION_SEC - timeRemaining;
+  const eMins = Math.floor(elapsed / 60);
+  const eSecs = elapsed % 60;
+
+  document.getElementById("exam-form").classList.add("hidden");
+  document.getElementById("results-screen").classList.remove("hidden");
+  document.getElementById("final-score").textContent = `${score} / 50 (${pct}%)`;
+  document.getElementById("time-taken").textContent = `Time elapsed: ${eMins}m ${eSecs}s`;
+
+  const gradeEl = document.getElementById("final-grade");
+  if (dueToViolation) {
+    gradeEl.style.color = "var(--danger)";
+    gradeEl.textContent = "Status: FAILED (Disqualified for Tab/Window Violation)";
+  } else if (pct >= 85) {
+    gradeEl.style.color = "var(--success)";
+    gradeEl.textContent = "Result: Distinction (C1 Ready)";
+  } else if (pct >= 70) {
+    gradeEl.style.color = "var(--success)";
+    gradeEl.textContent = "Result: Merit / Pass (Solid B1–B2)";
+  } else if (pct >= 60) {
+    gradeEl.style.color = "var(--warning)";
+    gradeEl.textContent = "Result: Pass (B1 Intermediate)";
+  } else {
+    gradeEl.style.color = "var(--danger)";
+    gradeEl.textContent = "Result: Below Passing Threshold (Review Units 1, 3 & 4)";
+  }
+
+  const revContainer = document.getElementById("review-container");
+  revContainer.innerHTML = reviewRows.map(r => `
+    <div class="review-item ${r.isCorrect ? "correct" : "incorrect"}">
+      <div><strong>Q${r.id}:</strong> ${r.prompt}</div>
+      <div style="font-size:0.9rem; margin-top:0.3rem;">
+        Your answer: <strong>${r.userAns}</strong>
+        ${r.isCorrect ? " ✓" : ` &nbsp;|&nbsp; Correct answer: <strong>${r.correctAns}</strong>`}
+      </div>
+    </div>
+  `).join("");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==========================================
+// ANTI-CHEATING & SCREENSHOT DETERRENCE
+// ==========================================
+function triggerViolation() {
+  if (!testActive || lockedOut) return;
+  tabViolations++;
+  if (tabViolations === 1) {
+    document.getElementById("warning-modal").classList.add("active");
+  } else if (tabViolations >= 2) {
+    lockedOut = true;
+    submitTest(true);
+  }
+}
+
+function dismissWarning() {
+  document.getElementById("warning-modal").classList.remove("active");
+}
+
+// Blur immediately when cursor leaves the viewport (deters external snipping tools)
+document.addEventListener("mouseleave", () => {
+  if (testActive) {
+    document.body.classList.add("blurred");
+  }
+});
+
+document.addEventListener("mouseenter", () => {
+  if (testActive && document.hasFocus()) {
+    document.body.classList.remove("blurred");
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && testActive) {
+    document.body.classList.add("blurred");
+    triggerViolation();
+  } else if (document.hasFocus()) {
+    document.body.classList.remove("blurred");
+  }
+});
+
+window.addEventListener("blur", () => {
+  if (testActive) {
+    document.body.classList.add("blurred");
+    triggerViolation();
+  }
+});
+
+window.addEventListener("focus", () => {
+  document.body.classList.remove("blurred");
+});
+
+["copy", "cut", "paste", "selectstart", "dragstart"].forEach(evt => {
+  document.addEventListener(evt, e => {
+    if (evt === "dragstart" && e.target.classList && e.target.classList.contains("dnd-chip")) {
+      return;
+    }
+    if (evt === "selectstart" && e.target.tagName === "INPUT") {
+      return;
+    }
+    e.preventDefault();
+  });
+});
+
+document.addEventListener("keydown", e => {
+  const key = e.key.toLowerCase();
+
+  if (e.key === "PrintScreen") {
+    document.body.classList.add("blurred");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("").catch(() => {});
+    }
+    setTimeout(() => {
+      if (document.hasFocus()) document.body.classList.remove("blurred");
+    }, 1500);
+    e.preventDefault();
+    return;
+  }
+
+  if ((e.metaKey || e.ctrlKey) && e.shiftKey && ["3", "4", "5", "s"].includes(key)) {
+    document.body.classList.add("blurred");
+    e.preventDefault();
+    return;
+  }
+
+  if (
+    e.key === "F12" ||
+    ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+    ((e.ctrlKey || e.metaKey) && ["u", "c", "v", "x", "p", "s"].includes(key))
+  ) {
+    if (e.target.tagName === "INPUT" && ["c", "v", "x"].includes(key)) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+  }
+});
+
+initPage();
+</script>
+</body>
+</html>
